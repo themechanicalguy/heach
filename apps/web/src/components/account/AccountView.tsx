@@ -14,6 +14,7 @@ import { useSession } from '../../lib/session';
 import { usePending } from '../../lib/use-pending';
 import { AddRole } from './AddRole';
 import { PAGE_SLUGS } from '../content/ContentPageView';
+import { ConsentsGiven } from './ConsentsGiven';
 import { DataRights } from './DataRights';
 import { Invitations } from './Invitations';
 import { MobileChange } from './MobileChange';
@@ -32,7 +33,7 @@ export function AccountView({ me }: Readonly<{ me: Me }>) {
   const { pending, error, run } = usePending();
   const usable = me.activeRole !== 'new_account';
   const audience = useAppAudience();
-  // An Android app lists, and switches among, the roles of its own side (MA-08).
+  // An app lists, and switches among, the roles of its own side (MA-08).
   const roles = me.roles.filter((grant) =>
     sideOffered(audience, isCareRole(grant.role) ? 'care' : 'provider'),
   );
@@ -104,6 +105,7 @@ export function AccountView({ me }: Readonly<{ me: Me }>) {
           }}
         />
       )}
+      {usable && <ConsentsGiven />}
       {usable && <DataRights me={me} />}
       <AboutLinks />
       <SignOutCard />

@@ -28,3 +28,16 @@ export function consentsDue(given: readonly ConsentGiven[]): ConsentGiven[] {
 export function coversCurrentVersions(submitted: readonly ConsentGiven[]): boolean {
   return consentsDue(submitted).length === 0;
 }
+
+/**
+ * Asked just before the identity check rather than at sign-up (PR-01, KY-01), so it is not part
+ * of `CONSENT_PURPOSES`. The text is a draft until the lawyer's review (FU-06).
+ */
+export const IDENTITY_CONSENT = {
+  purpose: 'identity_verification',
+  version: '2026-11-draft.1',
+} as const;
+
+/** Every purpose a user can give consent for, and so withdraw (PR-01). */
+export const WITHDRAWABLE_PURPOSES = [...CONSENT_PURPOSES, IDENTITY_CONSENT.purpose] as const;
+export type WithdrawablePurpose = (typeof WITHDRAWABLE_PURPOSES)[number];

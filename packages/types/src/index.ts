@@ -30,6 +30,7 @@ export type LinkedPatient = components['schemas']['LinkedPatientDto'];
 export type LinkedPatientInput = components['schemas']['LinkedPatientInputDto'];
 export type ProfileCorrection = components['schemas']['ProfileCorrectionDto'];
 export type AccountExport = components['schemas']['AccountExportDto'];
+export type ConsentInForce = components['schemas']['ConsentInForceDto'];
 export type Organisation = components['schemas']['OrganisationDto'];
 export type Member = components['schemas']['MemberDto'];
 export type Invitation = components['schemas']['InvitationDto'];
@@ -43,6 +44,7 @@ export type ProviderDocument = components['schemas']['DocumentDto'];
 export type DocumentUpload = components['schemas']['DocumentUploadDto'];
 export type PayoutDetails = components['schemas']['PayoutDetailsDto'];
 export type IdentityRedirect = components['schemas']['IdentityRedirectDto'];
+export type IdentityDetails = components['schemas']['IdentityDetailsDto'];
 export type ApplicationSummary = components['schemas']['ApplicationSummaryDto'];
 export type ApplicationReview = components['schemas']['ApplicationReviewDto'];
 export type Decision = components['schemas']['DecisionDto'];
@@ -108,6 +110,14 @@ export type Setting = components['schemas']['SettingDto'];
 export type ChecklistRole = components['schemas']['ChecklistRoleDto'];
 export type AdminDashboard = components['schemas']['DashboardDto'];
 export type SecurityConsole = components['schemas']['SecurityDto'];
+export type AssistedConsentRequest = components['schemas']['AssistedConsentRequestDto'];
+export type AssistedChallenge = components['schemas']['AssistedChallengeDto'];
+export type AssistedApplication = components['schemas']['AssistedApplicationDto'];
+export type AssistedSession = components['schemas']['AssistedSessionDto'];
+export type AssistedDetails = components['schemas']['AssistedDetailsDto'];
+export type AssistedIdentityDocument = components['schemas']['AssistedIdentityDocumentDto'];
+export type AssistedPayout = components['schemas']['AssistedPayoutDto'];
+export type AssistedPayoutChallenge = components['schemas']['AssistedPayoutChallengeDto'];
 
 /** The stable reason code in an API error body; the client translates it (never personal data). */
 export interface ApiErrorBody {
