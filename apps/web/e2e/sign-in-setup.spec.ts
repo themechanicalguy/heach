@@ -96,7 +96,7 @@ test.describe('Sign-up and account setup', () => {
     await second.getByRole('checkbox', { name: t.setup.consent.privacy }).check();
     await second.getByRole('button', { name: t.setup.consent.finish, exact: true }).click();
     await expect(second).toHaveURL(/\/en\/provider$/);
-    await expect(second.getByText(t.application.status.draft)).toBeVisible();
+    await expect(second.getByText(t.application.status.draft, { exact: true })).toBeVisible();
     await expect(
       second.getByRole('heading', { name: t.application.steps.identity, exact: true }),
     ).toBeVisible();
@@ -147,7 +147,7 @@ test.describe('Roles and sessions', () => {
       .getByRole('button', { name: t.account.switchTo.replace('{role}', t.roles.attendant.name) })
       .click();
     await expect(page).toHaveURL(/\/or\/provider$/);
-    await expect(page.getByText(t.application.status.draft)).toBeVisible();
+    await expect(page.getByText(t.application.status.draft, { exact: true })).toBeVisible();
   });
 
   test('SE-07.10 the header swaps sign-in for Account and sign-out, and back', async ({ page }) => {
