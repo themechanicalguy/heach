@@ -39,7 +39,7 @@ test.describe('Sign-up and account setup', () => {
       await completePatientSetup(page, locale, 'Synthetic Patient');
       await expect(page).toHaveURL(new RegExp(`/${locale}$`));
       await page.goto(`/${locale}/account`);
-      await expect(page.getByRole('heading', { name: t.account.title })).toBeVisible();
+      await expect(page.getByRole('heading', { name: t.account.title, exact: true })).toBeVisible();
       await expect(page.getByText(t.account.using)).toBeVisible();
       if (SHOTS)
         await page.screenshot({
