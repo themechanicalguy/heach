@@ -21,6 +21,9 @@ const ELIGIBLE = `
   JOIN app.account a ON a.id = l.provider_account_id AND a.status = 'active'
   JOIN app.account_profile p ON p.account_id = l.provider_account_id`;
 
+const HAS_PUBLISHED_LISTING = `SELECT 1 FROM app.listing l ${ELIGIBLE}
+  WHERE l.active AND l.provider_account_id = $1 LIMIT 1`;
+
 const PUBLISHED = `${ELIGIBLE}
   LEFT JOIN app.organisation o ON o.owner_account_id = l.provider_account_id
   LEFT JOIN app.provider_schedule s ON s.account_id = l.provider_account_id
@@ -174,11 +177,7 @@ export class SearchRepository {
 
   /** Whether the provider has a published listing, so their profile and photo are public. */
   async published(providerId: string): Promise<boolean> {
-    const { rows } = await this.pool.query(
-      `SELECT 1 FROM app.listing l ${ELIGIBLE}
-        WHERE l.active AND l.provider_account_id = $1 LIMIT 1`,
-      [providerId],
-    );
+    const { rows } = await this.pool.query(HAS_PUBLISHED_LISTING, [providerId]);
     return rows.length > 0;
   }
 
